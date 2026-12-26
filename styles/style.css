@@ -1,0 +1,54 @@
+:root { color-scheme: light; }
+.stApp { background: #f3f7fc; color: #123553; }
+.stMainBlockContainer { max-width: 1440px; padding-top: 2.5rem; padding-bottom: 2rem; }
+.showcase-header { background: #103c69; color: white; padding: 2.5rem 3rem 2.75rem; border-radius: 18px; }
+.brand { font-size: 1.45rem; font-weight: 750; letter-spacing: -.04em; margin-bottom: 2.5rem; }
+.brand > span:first-child { color: #87d6ff; }
+.brand-divider { color: #7e9ebf; margin: 0 .6rem; font-weight: 400; }
+.brand .brand-label { font-size: .9rem; letter-spacing: 0; font-weight: 400; color: #d2e5f8; }
+.eyebrow { font-size: .8rem; letter-spacing: .15em; font-weight: 650; color: #97d9ff; }
+.showcase-header h1 { color: white; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.045em; padding: .6rem 0; margin: 0; line-height: 1.15; }
+.showcase-header p { color: #d5e5f5; font-size: 1.05rem; line-height: 1.7; max-width: 650px; margin: .5rem 0 0; }
+.portfolio-summary { display: flex; flex-wrap: wrap; gap: .75rem 2rem; padding: 1.1rem .3rem; border-bottom: 1px solid #d9e4f0; margin-bottom: .5rem; font-size: .9rem; color: #51697e; }
+.portfolio-summary strong { color: #103c69; margin-right: .25rem; font-size: 1.1rem; }
+.st-key-catalogue_filters { margin-bottom: .25rem; }
+.st-key-agent_grid [class*="st-key-agent_card_"] { position: relative; background: white; border: 1px solid #d8e3ef; border-radius: 14px; box-shadow: 0 2px 6px #103c6905; overflow: hidden; transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease; }
+.st-key-agent_grid [class*="st-key-agent_card_"]:hover { border-color: #0076c6; box-shadow: 0 8px 22px #103c6914; transform: translateY(-2px); }
+.st-key-agent_grid [class*="st-key-agent_card_"]:focus-within { outline: 3px solid #0076c6; outline-offset: 3px; }
+.agent-card { height: 280px; padding: 1.5rem; display: flex; flex-direction: column; box-sizing: border-box; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin-bottom: 1.1rem; }
+.agent-icon, .dialog-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; color: #0076c6; background: #edf6ff; flex-shrink: 0; }
+.agent-icon svg, .dialog-icon svg { width: 28px; height: 28px; stroke-width: 1.8; }
+.status-badge { font-size: .8rem; font-weight: 600; padding: .25rem .6rem; border-radius: 20px; white-space: nowrap; }
+.status-badge.built { background: #e8f5ef; color: #206443; }
+.status-badge.progress { background: #fff3db; color: #79520b; }
+.status-badge.planned { background: #eef2f6; color: #546579; }
+.agent-card h3 { color: #123c62; font-size: 1.08rem; font-weight: 650; line-height: 1.4; margin: 0; padding: 0; overflow-wrap: anywhere; }
+.agent-card p { color: #5b6f82; font-size: .875rem; margin: .45rem 0 1rem; }
+.card-action { color: #0070b9; font-size: .875rem; font-weight: 600; margin-top: auto; }
+/* A native button covers each card for keyboard activation and an accessible name. */
+.st-key-agent_grid [class*="st-key-agent_card_"] [data-testid="stElementContainer"]:has(button) { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; z-index: 2; }
+.st-key-agent_grid [class*="st-key-agent_card_"] .stButton { height: 100%; }
+.st-key-agent_grid [class*="st-key-agent_card_"] button { width: 100%; height: 100%; border: 0; border-radius: 14px; background: transparent; box-shadow: none; }
+.st-key-agent_grid [class*="st-key-agent_card_"] button p { opacity: 0; }
+.st-key-agent_grid [class*="st-key-agent_card_"] button:hover,
+.st-key-agent_grid [class*="st-key-agent_card_"] button:focus,
+.st-key-agent_grid [class*="st-key-agent_card_"] button:active { background: transparent; border: 0; box-shadow: none; }
+.showcase-footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid #d9e4f0; padding-top: 1.5rem; margin-top: 2rem; color: #5b6f82; font-size: .875rem; }
+.showcase-footer strong { color: #103c69; }
+@media (min-width: 641px) and (max-width: 1000px) {
+    .st-key-agent_grid [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
+    .st-key-agent_grid [data-testid="stColumn"] { min-width: calc(50% - 1rem); flex: 1 1 calc(50% - 1rem); }
+}
+@media (max-width: 640px) {
+    .stMainBlockContainer { padding: 1.5rem 1rem; }
+    .showcase-header { padding: 1.7rem 1.5rem; }
+    .brand { margin-bottom: 2rem; }
+    .brand .brand-label, .brand-divider { display: none; }
+    .agent-card { height: auto; min-height: 225px; }
+    .portfolio-summary { gap: .75rem 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .st-key-agent_grid [class*="st-key-agent_card_"] { transition: none; }
+    .st-key-agent_grid [class*="st-key-agent_card_"]:hover { transform: none; }
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "uk-tax-intelligence-agent",
+    "name": "UK Tax Intelligence Agent",
+    "category": "Financial Services",
+    "icon": "calculator",
+    "description": "UK Tax Intelligence Agent answers plain-English questions about UK taxpayers, such as income bands, regions, age groups and trends since 2018-19, using official HMRC statistics. Every figure is checked against the data and comes with its source, so you get clear answers you can trust (statistics only, not personal tax advice).",
+    "built_by": "Azeem",
+    "status": "In Progress",
+    "video_links": [],
+    "url": null
+  },
+  {
+    "id": "uk-energy-intelligence-agent",
+    "name": "UK Energy Intelligence Agent",
+    "category": "Energy",
+    "icon": "zap",
+    "description": "An AI assistant that answers questions about UK energy consumption, prices, regional energy trends and household energy efficiency using official government datasets such as DESNZ and NEED. It provides data-backed insights with source references and clearly explains dataset limitations, ensuring the information is not misleading.",
+    "built_by": "Azeem",
+    "status": "In Progress",
+    "video_links": [],
+    "url": null
+  },
+  {
+    "id": "legal-assistant",
+    "name": "Legal Assistant",
+    "category": "Legal & Governance",
+    "icon": "scale",
+    "description": "It is an AI assistant that answers questions about courts, prisons, reoffending, legal aid and UK legislation, using only official open-licence Ministry of Justice and HMCTS data. Every answer cites its source and states its limits, and each interaction is recorded in a tamper-evident audit log. It does not give legal advice or predict case outcomes.",
+    "built_by": "Azeem",
+    "status": "In Progress",
+    "video_links": [],
+    "url": null
+  },
+  {
+    "id": "clinical-trials-agent",
+    "name": "Clinical Trials Agent",
+    "category": "Healthcare",
+    "icon": "flask-conical",
+    "description": "An AI assistant that answers plain-English questions about clinical trial results for diabetes, heart health and nutrition. Every answer comes from the trial data with the figures checked, it never gives medical advice, and it's live on AWS.",
+    "built_by": "Azeem",
+    "status": "In Progress",
+    "video_links": [],
+    "url": null
+  }
+]
