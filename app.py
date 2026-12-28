@@ -1,14 +1,15 @@
 import base64
 import json
+from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import streamlit as st
 
 import catalogue
 
-st.set_page_config(page_title="MarketCloud | AI Agent Showcase", page_icon="☁️", layout="wide",
-                   initial_sidebar_state="collapsed")
+st.set_page_config(page_title="MarketCloud | AI Agent Showcase", page_icon="☁️", layout="wide")
 BASE_DIR = Path(__file__).resolve().parent
 st.html(f"<style>{(BASE_DIR / 'styles/style.css').read_text(encoding='utf-8')}</style>")
 
@@ -20,29 +21,47 @@ def icon_svg(name):
     return path.read_text(encoding="utf-8") if path.is_file() else ""
 
 
-@st.cache_data(ttl=60, show_spinner=False)
+REFRESH_SECONDS = 60
+# Slightly shorter than the timer, so that each tick reads the sheet afresh
+# rather than finding the previous read still cached.
+CACHE_SECONDS = 50
+
+
+@st.cache_data(ttl=CACHE_SECONDS, show_spinner=False)
 def load_catalogue():
-    # Re-reads the Google Sheet at most once a minute; Refresh forces it sooner.
-    return catalogue.load_agents()
+    # Shared by all visitors. The time records when the sheet was last read.
+    agents, live = catalogue.load_agents()
+    return agents, live, datetime.now(timezone.utc)
 
 
-with st.sidebar:
-    st.markdown("**Catalogue data**")
-    st.caption("Agents come from the Dashboard tab of the Google Sheet and update automatically within a minute of a sheet edit.")
-    if st.button("Refresh from sheet", key="refresh_sheet", use_container_width=True):
-        load_catalogue.clear()
+def format_time(moment):
+    """Show a UTC time in the viewer's own time zone."""
+    try:
+        zone = ZoneInfo(st.context.timezone)
+    except (TypeError, ValueError, KeyError):  # time zone unknown: show UTC
+        zone = timezone.utc
+    return f"{moment.astimezone(zone):%H:%M:%S %Z}"
+
+
+@st.fragment(run_every=REFRESH_SECONDS)
+def refresh_bar(shown_agents, shown_live):
+    agents, live, read_at = load_catalogue()
+    if (agents, live) != (shown_agents, shown_live):
+        st.rerun()  # redraw the whole page only when its content has changed
+    with st.container(key="refresh_bar", horizontal=True, horizontal_alignment="distribute",
+                      vertical_alignment="center"):
+        if live:
+            st.caption(f"Last updated {format_time(read_at)} · refreshes every {REFRESH_SECONDS} seconds")
+        else:
+            st.caption(f"Sheet unreachable at {format_time(read_at)} · showing the last saved copy")
+        st.button("Refresh now", key="refresh_sheet", on_click=load_catalogue.clear)
+
 
 try:
-    agents, live = load_catalogue()
+    agents, live, _ = load_catalogue()
 except (OSError, json.JSONDecodeError):
     st.error("The agent catalogue could not be loaded from the sheet or data/agents.json.")
     st.stop()
-
-with st.sidebar:
-    if live:
-        st.caption("Source: Google Sheet (live).")
-    else:
-        st.warning("The Google Sheet could not be reached, so the last saved copy is shown.")
 
 STATUS_LABELS = {"Done": "Built", "In Progress": "In progress", "To Do": "Planned"}
 STATUS_CLASSES = {"Done": "built", "In Progress": "progress", "To Do": "planned"}
@@ -92,6 +111,8 @@ st.html(f'''<div class="portfolio-summary" aria-label="Portfolio summary">
     <span><strong>{progress_count}</strong> in progress</span>
     <span><strong>{planned_count}</strong> planned</span>
 </div>''')
+
+refresh_bar(agents, live)
 
 with st.container(key="catalogue_filters"):
     search_col, category_col, status_col = st.columns([2, 1, 1])

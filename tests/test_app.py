@@ -88,6 +88,23 @@ class ShowcaseTests(unittest.TestCase):
         self.assertNotIn("Agent access link coming soon.", info)
         self.assertNotIn("Demo video coming soon.", info)
 
+    def captions(self, app):
+        return " ".join(c.value for c in app.caption)
+
+    def test_refresh_button_picks_up_sheet_changes(self):
+        renamed = [dict(AGENTS[0], name="Renamed Agent")]
+        with mock.patch.object(catalogue, "load_agents", return_value=(AGENTS, True)) as load:
+            app = self.app()
+            self.assertIn("Last updated", self.captions(app))
+            load.return_value = (renamed, True)
+            app.button(key="refresh_sheet").click().run()
+        self.assertFalse(app.exception)
+        self.assertEqual([b.label for b in app.button if b.key == renamed[0]["id"]], ["Explore Renamed Agent"])
+        self.assertEqual(len(self.tile_keys(app)), 1)
+
+    def test_says_when_showing_the_saved_copy(self):
+        self.assertIn("showing the last saved copy", self.captions(self.app()))
+
     def test_filters_and_empty_results(self):
         app = self.app()
         app.text_input(key="search").set_value("  CLINICAL trial  ").run()

@@ -42,7 +42,7 @@ Without it the app still runs, showing the saved copy in `data/agents.json`.
    from `.streamlit/config.toml`.
 
 Sheet edits then appear on the deployed app the same way as locally (within a
-minute, or via **Refresh from sheet**). Code changes pushed to `main` redeploy
+minute or two, or via **Refresh now**). Code changes pushed to `main` redeploy
 automatically. To change the sheet URL later, edit the app's Secrets. Streamlit
 restarts the app.
 
@@ -53,18 +53,18 @@ Sheet (URL in the `MARKETCLOUD_SHEET_URL` secret). The sheet must stay shared as
 link: Viewer". Columns are matched by header name, in any order:
 Agent Name, Description, Built By, Status, Video Links, AWS Hosted URL.
 
-- **Updates:** the app re-reads the sheet at most once a minute, so reload the
-  page about a minute after editing. To update immediately, open the sidebar
-  (the `>` arrow, top left; collapsed by default for demos) and press
-  **Refresh from sheet**.
+- **Updates:** an open page checks the sheet every 60 seconds and redraws if
+  something changed, so edits appear without reloading (allow a minute or two).
+  To update immediately, press **Refresh now** above the search box. The line
+  beside it shows when the sheet was last read, in the viewer's time zone.
 - **Links:** AWS Hosted URL becomes the **Launch agent** button. Video Links
   become **Watch demo video** buttons. Put several videos on separate lines
   in the cell. Only `https://` links are used. Empty cells show "coming soon".
 - **Status:** use Done, In Progress, or To Do (shown as Built, In progress,
   and Planned).
 - **Offline fallback:** every successful read is saved to `data/agents.json`.
-  If the sheet cannot be reached, the app shows that saved copy and a warning
-  in the sidebar. To refresh the saved copy by hand before a demo, run:
+  If the sheet cannot be reached, the app shows that saved copy and says so
+  above the search box. To refresh the saved copy by hand before a demo, run:
 
 ```sh
 .venv/bin/python scripts/sync_sheet.py
