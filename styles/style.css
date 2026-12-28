@@ -2,7 +2,9 @@
 .stApp { background: #f3f7fc; color: #123553; }
 .stMainBlockContainer { max-width: 1440px; padding-top: 2.5rem; padding-bottom: 2rem; }
 .showcase-header { background: #103c69; color: white; padding: 2.5rem 3rem 2.75rem; border-radius: 18px; }
-.brand { font-size: 1.45rem; font-weight: 750; letter-spacing: -.04em; margin-bottom: 2.5rem; }
+.header-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+.brand { font-size: 1.45rem; font-weight: 750; letter-spacing: -.04em; }
+.header-logo { height: 64px; width: auto; background: #fff; border-radius: 12px; padding: 6px 10px; flex-shrink: 0; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
 .brand > span:first-child { color: #87d6ff; }
 .brand-divider { color: #7e9ebf; margin: 0 .6rem; font-weight: 400; }
 .brand .brand-label { font-size: .9rem; letter-spacing: 0; font-weight: 400; color: #d2e5f8; }
@@ -41,9 +43,10 @@
     .st-key-agent_grid [data-testid="stColumn"] { min-width: calc(50% - 1rem); flex: 1 1 calc(50% - 1rem); }
 }
 @media (max-width: 640px) {
-    .stMainBlockContainer { padding: 1.5rem 1rem; }
+    .stMainBlockContainer { padding: 4.25rem 1rem 1.5rem; }
     .showcase-header { padding: 1.7rem 1.5rem; }
-    .brand { margin-bottom: 2rem; }
+    .header-top { margin-bottom: 2rem; }
+    .header-logo { height: 44px; padding: 4px 7px; border-radius: 9px; }
     .brand .brand-label, .brand-divider { display: none; }
     .agent-card { height: auto; min-height: 225px; }
     .portfolio-summary { gap: .75rem 1.25rem; }

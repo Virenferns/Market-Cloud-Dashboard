@@ -1,3 +1,4 @@
+import base64
 import json
 from html import escape
 from pathlib import Path
@@ -71,8 +72,12 @@ def show_agent(agent):
         st.info("Demo video coming soon.")
 
 
-st.html('''<header class="showcase-header">
-    <div class="brand">Market<span>Cloud</span><span class="brand-divider"> / </span><span class="brand-label">AI portfolio</span></div>
+LOGO = base64.b64encode((BASE_DIR / "assets/brand/marketcloud-logo.png").read_bytes()).decode()
+st.html(f'''<header class="showcase-header">
+    <div class="header-top">
+        <div class="brand">Market<span>Cloud</span><span class="brand-divider"> / </span><span class="brand-label">AI portfolio</span></div>
+        <img class="header-logo" src="data:image/png;base64,{LOGO}" alt="Market Cloud logo">
+    </div>
     <div class="eyebrow">INTELLIGENCE IN ACTION</div>
     <h1>Meet your next AI agent.</h1>
     <p>Explore practical AI solutions for your industry. Select an agent to discover what it can do.</p>
