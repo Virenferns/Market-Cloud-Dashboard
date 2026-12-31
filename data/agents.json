@@ -1,9 +1,9 @@
 [
   {
-    "id": "uk-tax-intelligence-agent",
-    "name": "UK Tax Intelligence Agent",
-    "category": "Financial Services",
-    "icon": "calculator",
+    "id": "uk-tax-intelligence-agent-1",
+    "name": "UK Tax Intelligence Agent - 1",
+    "category": "AI Agents",
+    "icon": "bot",
     "description": "UK Tax Intelligence Agent answers plain-English questions about UK taxpayers, such as income bands, regions, age groups and trends since 2018-19, using official HMRC statistics. Every figure is checked against the data and comes with its source, so you get clear answers you can trust (statistics only, not personal tax advice).",
     "built_by": "Built by Market Cloud AI Team",
     "status": "In Progress",
