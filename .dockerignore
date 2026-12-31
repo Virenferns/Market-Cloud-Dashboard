@@ -1,5 +1,6 @@
 # Secrets (sheet URL) - pass MARKETCLOUD_SHEET_URL when the container runs
 .streamlit/secrets.toml
+.env
 
 # Git history, local environments and caches
 .git
@@ -13,3 +14,5 @@ venv
 .vscode
 .devcontainer
 **/.DS_Store
+
+

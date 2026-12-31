@@ -1,5 +1,6 @@
 # Secrets (sheet URL) - configure on Streamlit Cloud under Settings -> Secrets
 .streamlit/secrets.toml
+.env
 
 # Python
 .venv/
